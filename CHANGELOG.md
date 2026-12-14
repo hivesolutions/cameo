@@ -9,6 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+*
+
+### Changed
+
+*
+
+### Fixed
+
+*
+
+## [0.8.0] - 2026-12-14
+
+### Added
+
 * Option to load a request without the loading mask, so that the screen stays usable while it loads - [#37](https://github.com/hivesolutions/omni-dashboard/issues/37)
 
 ### Changed
