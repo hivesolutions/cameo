@@ -50,6 +50,7 @@
 @property (nonatomic) NSString *loginPath;
 @property (nonatomic) bool loading;
 @property (nonatomic) bool useSession;
+@property (nonatomic) bool useMask;
 
 - (id)initWithPath:(UIViewController *)controller path:(NSString *)path;
 - (id)initWithPath:(UIViewController *)controller path:(NSString *)path loginPath:(NSString *)loginPath;
