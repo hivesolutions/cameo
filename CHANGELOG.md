@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-*
+* Publishing of a new version to CocoaPods made optional and disabled by default, as CocoaPods no longer accepts new versions
 
 ### Fixed
 
