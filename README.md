@@ -26,6 +26,8 @@ To publish the Cameo Framework to the trunk repo of CocoaPods use:
 pod trunk push Cameo.podspec
 ```
 
+As the trunk of CocoaPods is read-only since December 2nd 2026 (no new versions are accepted), the deploy workflow only publishes a new tag to it when the `COCOAPODS_PUBLISH` repository variable is set to `true`, being disabled by default.
+
 If the "private" Hive Solutions repo is the target use instead:
 
 ```bash
