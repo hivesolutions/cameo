@@ -32,6 +32,7 @@ static Class _loginViewControllerClass = nil;
     if(self) {
         self.loading = NO;
         self.useSession = YES;
+        self.useMask = YES;
 
         self.controller = nil;
         self.path = nil;
@@ -47,6 +48,7 @@ static Class _loginViewControllerClass = nil;
     if(self) {
         self.loading = NO;
         self.useSession = YES;
+        self.useMask = YES;
 
         self.controller = controller;
         self.path = path;
@@ -62,6 +64,7 @@ static Class _loginViewControllerClass = nil;
     if(self) {
         self.loading = NO;
         self.useSession = YES;
+        self.useMask = YES;
 
         self.controller = controller;
         self.path = path;
@@ -238,16 +241,20 @@ static Class _loginViewControllerClass = nil;
     self.loading = YES;
 
     // shows the light mask (transparent mask) so that the
-    // user is forbidden from touching other items
-    [self showLightMask];
+    // user is forbidden from touching other items, unless the
+    // mask is not used (eg: the controller tells the loading
+    // on its own and keeps its contents usable meanwhile)
+    if(self.useMask) { [self showLightMask]; }
 
     // schedules the the showing of the mask for a bit latter
     // so that it's only displayed for long loadings
-    [NSTimer scheduledTimerWithTimeInterval:1.25
-                                     target:self
-                                   selector:@selector(showMask)
-                                   userInfo:nil
-                                    repeats:NO];
+    if(self.useMask) {
+        [NSTimer scheduledTimerWithTimeInterval:1.25
+                                         target:self
+                                       selector:@selector(showMask)
+                                       userInfo:nil
+                                        repeats:NO];
+    }
 
     if(self.delegate) {
         bool responds = [self.delegate respondsToSelector:@selector(didSend)];
@@ -261,8 +268,8 @@ static Class _loginViewControllerClass = nil;
     self.loading = NO;
 
     // hides the mask view to indicate the user about the
-    // end of the loading process
-    [self hideMask];
+    // end of the loading process (in case it's used)
+    if(self.useMask) { [self hideMask]; }
 
     if(self.delegate) {
         bool responds = [self.delegate respondsToSelector:@selector(didReceive)];
