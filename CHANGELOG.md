@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-* Cancelling of a request in loading, with nothing told for it, not even an error - [#53](https://github.com/hivesolutions/omni-dashboard/issues/53)
+* Cancelling of a request in loading, with no data nor error told for it, released by the proxy that made it - [#53](https://github.com/hivesolutions/omni-dashboard/issues/53)
 
 ### Changed
 

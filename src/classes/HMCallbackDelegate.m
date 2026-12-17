@@ -51,4 +51,10 @@
     if(self.owner) { [self.owner cleanup:self]; }
 }
 
+- (void)didCancel {
+    // the callback is never called for a cancelled request, the owner only
+    // told so that it releases the request (that is never answered)
+    if(self.owner) { [self.owner cleanup:self]; }
+}
+
 @end

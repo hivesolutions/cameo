@@ -48,4 +48,8 @@
     [self.expectation fulfill];
 }
 
+- (void)didCancel {
+    [self.calls addObject:@"cancel"];
+}
+
 @end

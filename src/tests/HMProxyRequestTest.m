@@ -55,8 +55,8 @@
     XCTAssertEqualObjects(delegate.calls, @[@"error"], "failed request must tell its error");
 
     // the request cancelled while it loads (eg: the application leaving the
-    // screen) tells nothing, neither data nor an error, its connection
-    // released, its mask hidden and its loading over
+    // screen) tells only its cancel, neither data nor an error, its
+    // connection released, its mask hidden and its loading over
     delegate = [[HMProxyRequestDelegateMock alloc] init];
     request = [[HMProxyRequest alloc] initWithPath:controller path:@"stores.json"];
     request.baseUrl = @"http://127.0.0.1:9/";
@@ -70,12 +70,15 @@
     XCTAssertNil(request.request.connection, "connection of the cancelled request must be released");
     XCTAssertEqual(request.mask.alpha, 0.0, "mask must be faded out once cancelled");
     [[NSRunLoop mainRunLoop] runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.1]];
-    XCTAssertEqual(delegate.calls.count, 0, "cancelled request must tell nothing, not even an error");
+    XCTAssertEqualObjects(delegate.calls, @[@"cancel"], "cancelled request must tell only its cancel, never data nor an error");
 
     // a request that isn't in loading is cancelled with nothing to be done,
-    // never hiding (nor creating) a mask
+    // never hiding (nor creating) a mask nor telling a cancel
+    delegate = [[HMProxyRequestDelegateMock alloc] init];
     request = [[HMProxyRequest alloc] initWithPath:controller path:@"stores.json"];
+    request.delegate = delegate;
     [request cancel];
+    XCTAssertEqual(delegate.calls.count, 0, "request never loaded must tell no cancel");
     XCTAssertFalse(request.loading, "request never loaded must not be in loading");
     XCTAssertNil(request.mask, "request never loaded must have no mask");
 }

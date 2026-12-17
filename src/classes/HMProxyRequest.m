@@ -116,11 +116,17 @@ static Class _loginViewControllerClass = nil;
 
 - (void)cancel {
     // cancels the request in loading (eg: the application leaving the screen)
-    // so that nothing is told about it, not even an error (nor its alert),
-    // the mask hidden (in case it's used) and the loading flag unset
+    // so that no data nor error (nor its alert) is told about it, the mask
+    // hidden (in case it's used), the loading flag unset and the delegate
+    // told about the cancel (eg: to release what it keeps for the request)
+    bool loading = self.loading;
     [self.request cancel];
-    if(self.loading && self.useMask) { [self hideMask]; }
+    if(loading && self.useMask) { [self hideMask]; }
     self.loading = NO;
+    if(loading && self.delegate) {
+        bool responds = [self.delegate respondsToSelector:@selector(didCancel)];
+        if(responds) { [self.delegate didCancel]; }
+    }
 }
 
 - (UIViewController *)presenter {

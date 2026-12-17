@@ -28,6 +28,7 @@
 
 - (void)didSend;
 - (void)didReceive;
+- (void)didCancel;
 
 @required
 
