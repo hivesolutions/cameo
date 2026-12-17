@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		47B3C6DB87E85ECA9BFB452D /* HMLoginViewControllerTest.m in Sources */ = {isa = PBXBuildFile; fileRef = 66AF45148C45C1BC5D5CD987 /* HMLoginViewControllerTest.m */; };
 		532E2555B2BB803D635C6F33 /* HMProxyRequestTest.m in Sources */ = {isa = PBXBuildFile; fileRef = A5864638392E924661074B5B /* HMProxyRequestTest.m */; };
+		4DA77B2B0A9C00B8C5CBF1A6 /* HMResourcesTest.m in Sources */ = {isa = PBXBuildFile; fileRef = 8243554650D47C45CD297AAB /* HMResourcesTest.m */; };
 		C20129ED2695175500215BFF /* HMTextField.h in Headers */ = {isa = PBXBuildFile; fileRef = C20129EC2695175500215BFF /* HMTextField.h */; };
 		C20129EF2695179800215BFF /* HMTextField.m in Sources */ = {isa = PBXBuildFile; fileRef = C20129EE2695179800215BFF /* HMTextField.m */; };
 		C202B4931B04CDAF00F4078C /* HMBlend.m in Sources */ = {isa = PBXBuildFile; fileRef = C202B4921B04CDAF00F4078C /* HMBlend.m */; };
@@ -110,6 +111,8 @@
 		66AF45148C45C1BC5D5CD987 /* HMLoginViewControllerTest.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = HMLoginViewControllerTest.m; sourceTree = "<group>"; };
 		9AD943B26ED55E339FAD15FF /* HMLoginViewControllerTest.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = HMLoginViewControllerTest.h; sourceTree = "<group>"; };
 		A5864638392E924661074B5B /* HMProxyRequestTest.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = HMProxyRequestTest.m; sourceTree = "<group>"; };
+		36A70D1BB78DBDB474ADF143 /* HMResourcesTest.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = HMResourcesTest.h; sourceTree = "<group>"; };
+		8243554650D47C45CD297AAB /* HMResourcesTest.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = HMResourcesTest.m; sourceTree = "<group>"; };
 		C20129EC2695175500215BFF /* HMTextField.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HMTextField.h; sourceTree = "<group>"; };
 		C20129EE2695179800215BFF /* HMTextField.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HMTextField.m; sourceTree = "<group>"; };
 		C202B4921B04CDAF00F4078C /* HMBlend.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HMBlend.m; sourceTree = "<group>"; };
@@ -233,6 +236,8 @@
 				9AD943B26ED55E339FAD15FF /* HMLoginViewControllerTest.h */,
 				57575FDABDE3DE5BB2D4C224 /* HMProxyRequestTest.h */,
 				A5864638392E924661074B5B /* HMProxyRequestTest.m */,
+				36A70D1BB78DBDB474ADF143 /* HMResourcesTest.h */,
+				8243554650D47C45CD297AAB /* HMResourcesTest.m */,
 			);
 			name = tests;
 			path = src/tests;
@@ -533,6 +538,7 @@
 				C2E4A7761B06095200603947 /* HMStringTest.m in Sources */,
 				47B3C6DB87E85ECA9BFB452D /* HMLoginViewControllerTest.m in Sources */,
 				532E2555B2BB803D635C6F33 /* HMProxyRequestTest.m in Sources */,
+				4DA77B2B0A9C00B8C5CBF1A6 /* HMResourcesTest.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
