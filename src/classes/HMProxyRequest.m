@@ -33,6 +33,7 @@ static Class _loginViewControllerClass = nil;
         self.loading = NO;
         self.useSession = YES;
         self.useMask = YES;
+        self.useAlert = YES;
 
         self.controller = nil;
         self.path = nil;
@@ -49,6 +50,7 @@ static Class _loginViewControllerClass = nil;
         self.loading = NO;
         self.useSession = YES;
         self.useMask = YES;
+        self.useAlert = YES;
 
         self.controller = controller;
         self.path = path;
@@ -65,6 +67,7 @@ static Class _loginViewControllerClass = nil;
         self.loading = NO;
         self.useSession = YES;
         self.useMask = YES;
+        self.useAlert = YES;
 
         self.controller = controller;
         self.path = path;
@@ -302,6 +305,15 @@ static Class _loginViewControllerClass = nil;
 }
 
 - (void)didReceiveError:(NSError *)error {
+    // shows the alert with the error, unless it's not used (eg: a request
+    // that the application made on its own, that the user is not waiting
+    // for), the delegate being always told about the error
+    if(self.useAlert) { [self showAlert:error]; }
+
+    if(self.delegate) { [self.delegate didReceiveError:error]; }
+}
+
+- (void)showAlert:(NSError *)error {
     // retrieves the localized error description, this is considered
     // to be the message to be presented
     NSString *message = [error localizedDescription];
@@ -318,8 +330,6 @@ static Class _loginViewControllerClass = nil;
                                               style:UIAlertActionStyleCancel
                                             handler:nil]];
     [[self presenter] presentViewController:alert animated:YES completion:nil];
-
-    if(self.delegate) { [self.delegate didReceiveError:error]; }
 }
 
 + (void)setLogo:(UIImage *)logo {

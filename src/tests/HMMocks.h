@@ -37,6 +37,13 @@
 
 @end
 
+@interface HMViewControllerMock : UIViewController {
+}
+
+@property (nonatomic) UIViewController *presented;
+
+@end
+
 @interface HMProxyRequestDelegateMock : NSObject<HMProxyRequestDelegate> {
 }
 

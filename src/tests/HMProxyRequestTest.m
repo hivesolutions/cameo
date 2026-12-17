@@ -32,10 +32,13 @@
     XCTAssertEqual(request.controller, controller, "controller must be kept");
     XCTAssertTrue(request.useSession, "session must be used by default");
     XCTAssertTrue(request.useMask, "mask must be used by default");
+    XCTAssertTrue(request.useAlert, "alert must be used by default");
 
     request = [[HMProxyRequest alloc] initWithPath:controller path:@"stores.json" loginPath:@"session.json"];
     XCTAssertTrue(request.useMask, "mask must be used by default with a login path");
+    XCTAssertTrue(request.useAlert, "alert must be used by default with a login path");
     XCTAssertTrue([[HMProxyRequest alloc] init].useMask, "mask must be used by default with no path");
+    XCTAssertTrue([[HMProxyRequest alloc] init].useAlert, "alert must be used by default with no path");
 }
 
 - (void)testCancel {
@@ -121,6 +124,27 @@
     XCTAssertFalse(request.loading, "request with no mask must not be in loading once received");
     XCTAssertNil(request.mask, "mask must not be created to be hidden");
     XCTAssertEqual(unmasked.view.subviews.count, 0, "controller must not be covered once received");
+}
+
+- (void)testDidReceiveError {
+    // the error is shown in an alert over the controller and told to the
+    // delegate
+    NSError *error = [NSError errorWithDomain:@"test" code:1 userInfo:@{NSLocalizedDescriptionKey : @"the request timed out"}];
+    HMViewControllerMock *controller = [[HMViewControllerMock alloc] init];
+    HMProxyRequestDelegateMock *delegate = [[HMProxyRequestDelegateMock alloc] init];
+    HMProxyRequest *request = [[HMProxyRequest alloc] initWithPath:controller path:@"stores.json"];
+    request.delegate = delegate;
+    [request didReceiveError:error];
+    XCTAssertTrue([controller.presented isKindOfClass:UIAlertController.class], "error must be shown in an alert");
+    XCTAssertEqualObjects(delegate.calls, @[@"error"], "error must be told to the delegate");
+
+    // with no alert the error is only told to the delegate, as nothing is
+    // shown over the controller
+    controller.presented = nil;
+    request.useAlert = NO;
+    [request didReceiveError:error];
+    XCTAssertNil(controller.presented, "alert must not be shown when not used");
+    XCTAssertEqualObjects(delegate.calls, (@[@"error", @"error"]), "error with no alert must still be told to the delegate");
 }
 
 @end
