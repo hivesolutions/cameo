@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-*
+* Option to load a request without the alert of its error, so that a request made by the app on its own can fail quietly - [#53](https://github.com/hivesolutions/omni-dashboard/issues/53)
 
 ### Changed
 

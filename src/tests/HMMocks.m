@@ -30,6 +30,14 @@
 
 @end
 
+@implementation HMViewControllerMock
+
+- (void)presentViewController:(UIViewController *)viewController animated:(BOOL)animated completion:(void (^)(void))completion {
+    self.presented = viewController;
+}
+
+@end
+
 @implementation HMProxyRequestDelegateMock
 
 - (id)init {
