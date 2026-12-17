@@ -63,7 +63,10 @@ static NSBundle *bundle = nil;
 }
 
 + (NSString *)localizedString:(NSString *)key withDefault:(NSString *)value {
+    // the default value is used when there's no resources bundle (eg: a
+    // host with no copy of it), never a missing string
     NSBundle *bundle = [HMResources getBundle];
+    if(bundle == nil) { return value; }
     NSString *result = [bundle localizedStringForKey:key value:value table:nil];
     return result;
 }

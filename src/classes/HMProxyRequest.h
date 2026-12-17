@@ -55,6 +55,7 @@
 - (id)initWithPath:(UIViewController *)controller path:(NSString *)path;
 - (id)initWithPath:(UIViewController *)controller path:(NSString *)path loginPath:(NSString *)loginPath;
 - (void)load;
+- (void)cancel;
 - (void)showLogin;
 + (void)setLogo:(UIImage *)logo;
 

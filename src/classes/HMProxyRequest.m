@@ -114,6 +114,21 @@ static Class _loginViewControllerClass = nil;
     [self.request load];
 }
 
+- (void)cancel {
+    // cancels the request in loading (eg: the application leaving the screen)
+    // so that no data nor error (nor its alert) is told about it, the mask
+    // hidden (in case it's used), the loading flag unset and the delegate
+    // told about the cancel (eg: to release what it keeps for the request)
+    bool loading = self.loading;
+    [self.request cancel];
+    if(loading && self.useMask) { [self hideMask]; }
+    self.loading = NO;
+    if(loading && self.delegate) {
+        bool responds = [self.delegate respondsToSelector:@selector(didCancel)];
+        if(responds) { [self.delegate didCancel]; }
+    }
+}
+
 - (UIViewController *)presenter {
     // uses the controller associated with the request and falls back to
     // the root controller of the key window, then walks up to the top

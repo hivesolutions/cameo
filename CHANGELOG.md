@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-*
+* Cancelling of a request in loading, with no data nor error told for it, released by the proxy that made it - [#53](https://github.com/hivesolutions/omni-dashboard/issues/53)
 
 ### Changed
 
@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-*
+* Default text used when the resources of the framework are missing, instead of none, as an error alert could not be shown without it
 
 ## [0.8.0] - 2026-12-14
 

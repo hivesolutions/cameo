@@ -110,6 +110,15 @@
     }
 }
 
+- (void)cancel {
+    // cancels the connection (in case there's one in loading) so that no
+    // more data is received, the delegate and the callback never notified
+    // from this moment on, and then releases it with the data received
+    [self.connection cancel];
+    self.connection = nil;
+    self.receivedData = nil;
+}
+
 - (NSURL *)constructUrl {
     // validates if the parameters array is defined and if
     // there's no query string in the current url structure

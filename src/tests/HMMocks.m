@@ -29,3 +29,27 @@
 @implementation HMDataDevice
 
 @end
+
+@implementation HMProxyRequestDelegateMock
+
+- (id)init {
+    self = [super init];
+    if(self) { self.calls = [[NSMutableArray alloc] init]; }
+    return self;
+}
+
+- (void)didReceiveData:(id)data {
+    [self.calls addObject:@"data"];
+    [self.expectation fulfill];
+}
+
+- (void)didReceiveError:(NSError *)error {
+    [self.calls addObject:@"error"];
+    [self.expectation fulfill];
+}
+
+- (void)didCancel {
+    [self.calls addObject:@"cancel"];
+}
+
+@end

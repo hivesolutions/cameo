@@ -46,4 +46,22 @@
     [self waitForExpectationsWithTimeout:15 handler:^(NSError *error) {}];
 }
 
+- (void)testCleanup {
+    // a request of the proxy cancelled while it loads is released by it (as
+    // it's never answered), with its callback that is never called
+    __block bool called = NO;
+    HMProxyRequest *request = [HMProxy.singleton get:@"http://127.0.0.1:9/ip"
+                                            callback:^(NSDictionary *result, NSError *error) {
+                                                called = YES;
+                                            }];
+    id delegate = request.delegate;
+    XCTAssertTrue([HMProxy.singleton.requests containsObject:request], "request must be kept while it loads");
+    XCTAssertTrue([HMProxy.singleton.delegates containsObject:delegate], "delegate must be kept while it loads");
+    [request cancel];
+    XCTAssertFalse([HMProxy.singleton.requests containsObject:request], "cancelled request must be released");
+    XCTAssertFalse([HMProxy.singleton.delegates containsObject:delegate], "delegate of the cancelled request must be released");
+    [[NSRunLoop mainRunLoop] runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.1]];
+    XCTAssertFalse(called, "callback of the cancelled request must never be called");
+}
+
 @end
