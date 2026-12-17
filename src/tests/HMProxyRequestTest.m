@@ -44,7 +44,9 @@
 - (void)testCancel {
     // a request that fails (nothing listens at the address) tells its error
     // (at once, waited for by the delegate), so that the cancelled one below
-    // is known to tell nothing for the same
+    // is known to tell nothing for the same, the timeout far past it so that a
+    // machine that stalls (eg: for a minute in CI) never fails it, as the wait
+    // ends once the error is told
     UIViewController *controller = [[UIViewController alloc] init];
     HMProxyRequestDelegateMock *delegate = [[HMProxyRequestDelegateMock alloc] init];
     delegate.expectation = [self expectationWithDescription:@"told"];
@@ -54,7 +56,7 @@
     request.useMask = NO;
     request.delegate = delegate;
     [request load];
-    [self waitForExpectationsWithTimeout:10.0 handler:nil];
+    [self waitForExpectationsWithTimeout:120.0 handler:nil];
     XCTAssertEqualObjects(delegate.calls, @[@"error"], "failed request must tell its error");
 
     // the request cancelled while it loads (eg: the application leaving the

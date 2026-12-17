@@ -43,7 +43,10 @@
                       [secondExpectation fulfill];
                   }];
 
-    [self waitForExpectationsWithTimeout:15 handler:^(NSError *error) {}];
+    // the timeout is far past the time of the requests, so that a machine that
+    // stalls (eg: for a minute in CI) never fails them, as the wait ends once
+    // both are answered
+    [self waitForExpectationsWithTimeout:120 handler:^(NSError *error) {}];
 }
 
 - (void)testCleanup {
