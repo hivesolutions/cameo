@@ -36,3 +36,11 @@
 @property (nonatomic) NSString *origin;
 
 @end
+
+@interface HMProxyRequestDelegateMock : NSObject<HMProxyRequestDelegate> {
+}
+
+@property (nonatomic) NSMutableArray *calls;
+@property (nonatomic) XCTestExpectation *expectation;
+
+@end

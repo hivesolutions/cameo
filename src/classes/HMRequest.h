@@ -88,6 +88,11 @@ The callback block that is going to be called for both the success and error sit
 - (void)load;
 
 /**
+ Cancels the loading process of the json request (eg: no longer needed), from this moment on no more network activity is created and neither the delegate nor the callback are notified, not even about an error.
+ */
+- (void)cancel;
+
+/**
  Utility method meant to be used for quick/easy creation of json based remote call, the response should be "returned" as an argument to the provided callback block.
 
  @param urlString The string containing the url that is going to be called.
