@@ -9,23 +9,31 @@ jobs:
     runs-on: macos-latest
     env:
       COCOAPODS_PUBLISH: ${{ vars.COCOAPODS_PUBLISH || 'false' }}
+
     steps:
-      - uses: actions/checkout@v7
+      - name: Checkout code
+        uses: actions/checkout@v7
+
       - name: Install Pods
         run: pod install
+
       - name: Select simulator
         id: simulator
         run: echo "udid=$(./scripts/simulator.sh iPhone)" >> "$GITHUB_OUTPUT"
+
       - name: Show information
         run: |
           xcode-select -p
           xcodebuild -version
           xcrun simctl list devices available | grep "${{ steps.simulator.outputs.udid }}"
+
       - name: Test packages
         run: xcodebuild clean test -workspace cameo.xcworkspace -scheme cameo_test -destination "id=${{ steps.simulator.outputs.udid }}" -showBuildTimingSummary
+
       - name: Skip CocoaPods
         if: env.COCOAPODS_PUBLISH != 'true'
         run: echo "Publishing to CocoaPods disabled (COCOAPODS_PUBLISH), the trunk being read-only since December 2nd 2026"
+
       - name: Deploy to CocoaPods
         if: env.COCOAPODS_PUBLISH == 'true'
         run: ./scripts/push.sh
